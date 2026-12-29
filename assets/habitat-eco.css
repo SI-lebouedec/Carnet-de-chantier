@@ -1,0 +1,54 @@
+/* Séquence 1 · poêle de masse et phytoépuration (schémas par étapes). Utilise les jetons de charte.css ; tout est préfixé « hb- ». À relire. */
+.hb{position:relative;margin:22px 0;border:2px solid var(--ink);border-radius:6px;background:var(--panel);box-shadow:4px 4px 0 var(--theme);padding:14px 16px 16px;display:grid;gap:10px}
+.hb>*{min-width:0}
+.hb-hd{font-size:1.05rem;font-weight:700}
+.hb p.note{margin:0}
+.hb-etiq{display:inline-block;background:#A5301F;color:#fff;font-size:.78rem;padding:1px 8px;border-radius:4px;margin-left:8px;vertical-align:middle;font-weight:600}
+.hb-stage{border:2px solid var(--line);border-radius:6px;background:#FBF7EC;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.hb-hint{display:none}
+.hb-stage svg{display:block;width:100%;height:auto}
+.hb-leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.88rem;color:var(--ink2);margin:0}
+.hb-leg i{display:inline-block;width:18px;height:12px;border:1.5px solid var(--ink);border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hb-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hb-count{font-weight:700;color:var(--theme-ink);min-width:8.5em;text-align:center}
+.hb button{font:inherit;font-size:.95rem;font-weight:600;line-height:1.25;min-height:44px;padding:6px 13px;border:2px solid var(--ink);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.hb button[aria-pressed=true]{background:var(--theme);border-color:var(--theme-ink);color:#1b1208}
+.hb button:hover{box-shadow:0 2px 0 var(--ink)}
+.hb button:focus-visible{outline:3px solid var(--theme-ink);outline-offset:2px}
+.hb button[disabled]{opacity:.45;cursor:default;box-shadow:none}
+.hb-anim{margin-left:auto}
+.hb-num{display:flex;flex-wrap:wrap;gap:6px}
+.hb-num button{min-width:44px;padding:6px 0;text-align:center}
+.hb-cap{background:var(--theme-wash);border-left:5px solid var(--theme);border-radius:4px 10px 10px 4px;padding:10px 14px;min-height:9.5em}
+.hb-cap .hb-t{display:block;font-size:1.08rem;color:var(--theme-ink);font-weight:700}
+.hb-cap p{margin:4px 0 6px;line-height:1.55}
+.hb-h{margin:2px 0 0;font-weight:700}
+.hb-parts{display:flex;flex-wrap:wrap;gap:6px}
+.hb-parts button{border-color:var(--line);text-align:left}
+.hb-parts button b{display:inline-block;min-width:1.5em;margin-right:4px;color:var(--theme-ink)}
+.hb-parts button[aria-pressed=true] b{color:#1b1208}
+/* schémas */
+.hb svg text{font-family:Lexend,Arial,sans-serif;fill:#2B2D31}
+.hb .bd text{font-size:19px;font-weight:700;text-anchor:middle}
+.hb .bd circle{fill:#FFFDF8;stroke:#2B2D31;stroke-width:2}
+.hb [data-p]{transition:opacity .35s}
+.hb .hb-dim{opacity:.35}
+.hb .hb-flow{stroke-linecap:round;fill:none}
+.hb.hb-run .hb-flow{animation:hbflow 1.6s linear infinite}
+.hb.hb-run .hb-flowr{animation:hbflow 1.6s linear infinite reverse}
+@keyframes hbflow{to{stroke-dashoffset:-38}}
+.hb.hb-run .hb-flick{animation:hbflick .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.hb.hb-run .hb-flick.b{animation-duration:.7s;animation-delay:-.3s}
+@keyframes hbflick{from{transform:scaleY(.9) scaleX(1.04)}to{transform:scaleY(1.08) scaleX(.95)}}
+.hb.hb-run .hb-wave{animation:hbwave 1.8s linear infinite}
+@keyframes hbwave{to{stroke-dashoffset:-24}}
+#pm-glow{opacity:0;transition:opacity .8s}
+.s5 #pm-glow{opacity:.2}.s6 #pm-glow{opacity:.34}.s7 #pm-glow{opacity:.3}
+@media (prefers-reduced-motion:reduce){.hb *{animation:none!important;transition:none!important}}
+@media (max-width:700px){.hb-stage svg{min-width:640px}.hb p.hb-hint{display:block}}
+@media (max-width:520px){.hb{padding:10px 10px 12px}.hb-anim{margin-left:0}.hb-cap{min-height:11em}}
+/* courbe de restitution (lecture de graphique) */
+.hb-gr{margin:14px 0}
+.hb-gr svg{display:block;width:100%;max-width:560px;height:auto;border:2px solid var(--line);border-radius:6px;background:#FFFDF8}
+.hb-gr text{font-family:Lexend,Arial,sans-serif;fill:#2B2D31;font-size:13px}
+.hb-gr .ax{font-weight:700}

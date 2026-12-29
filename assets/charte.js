@@ -572,9 +572,20 @@ if(location.hash){/* aller à l'ancre, puis recaler après la mise en page (figu
 })();
 
 
+/* ---------- schémas : cadrage propre au téléphone (attribut data-tel = viewBox sous 520 px, déplacements --tt dans charte.css) ---------- */
+(function(){
+ var q=window.matchMedia&&matchMedia('(max-width:520px)');if(!q)return;
+ function pose(){document.querySelectorAll('svg[data-tel]').forEach(function(s){
+  if(s.closest('.zoomov')||s.classList.contains('tel')===q.matches)return;
+  if(!s.dataset.pc)s.dataset.pc=s.getAttribute('viewBox');
+  s.classList.toggle('tel',q.matches);s.setAttribute('viewBox',q.matches?s.dataset.tel:s.dataset.pc)})}
+ pose();document.addEventListener('DOMContentLoaded',pose);
+ if(q.addEventListener)q.addEventListener('change',pose);else q.addListener(pose);
+})();
+
 /* ---------- schémas : bouton « Agrandir » quand l'échelle est trop petite pour lire ---------- */
 (function(){
- var SEL='figure.fig svg,.dcg-fig svg,.wall svg,.gn-netw svg,.pfx-sc svg,#pfx-svg';
+ var SEL='figure.fig svg,.entry>figure>svg,.dcg-fig svg,.wall svg,.gn-netw svg,.pfx-sc svg,#pfx-svg';
  function vbw(s){var v=(s.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);return v.length===4&&v[2]>0?v:null}
  function host(s){return s.closest('figure.fig,.dcg-fig,.sv,.pfx-sc,.gn-netw')||s.parentNode}
  function openZoom(s){

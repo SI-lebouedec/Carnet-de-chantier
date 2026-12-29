@@ -1,0 +1,32 @@
+/* Animations des schémas (23/12/2026) : le dessin fixe doit déjà tout dire, le mouvement ne fait qu'insister.
+   Arrêtées par « Aa » (mode confort), par le réglage du système et hors de l'écran (assets/anim.js). */
+@keyframes anFlux{to{stroke-dashoffset:-24}}
+@keyframes anOnde{0%{transform:translateX(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateX(var(--dx,60px));opacity:0}}
+@keyframes anVibre{0%,100%{transform:translateX(calc(var(--v,2px) * -1))}50%{transform:translateX(var(--v,2px))}}
+@keyframes anPouls{0%,100%{opacity:1}50%{opacity:.35}}
+.anim-flux{stroke-dasharray:8 4;animation:anFlux 1.2s linear infinite}
+.anim-onde{animation:anOnde 2.4s linear infinite}
+.anim-vibre{animation:anVibre .5s ease-in-out infinite}
+.anim-pouls{animation:anPouls 1.8s ease-in-out infinite}
+body.cf-calme .anim-flux,body.cf-calme .anim-onde,body.cf-calme .anim-vibre,body.cf-calme .anim-pouls{animation:none}
+.anim-off .anim-flux,.anim-off .anim-onde,.anim-off .anim-vibre,.anim-off .anim-pouls{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.anim-flux,.anim-onde,.anim-vibre,.anim-pouls{animation:none!important}}
+
+/* Lecteur « étape par étape » (25/12/2026, à relire) : le schéma complet reste affiché par défaut (moteur dans anim.js). */
+.et{margin:8px 0 4px;font-family:var(--f-label,Arial,sans-serif);text-align:left}
+.et button{min-height:42px;padding:6px 12px;border:2px solid var(--ink,#2B2D31);border-radius:9px;background:var(--panel,#FFFDF8);color:var(--ink,#2B2D31);font-family:inherit;font-weight:600;font-size:.9rem;line-height:1.2;cursor:pointer}
+.et button:focus-visible{outline:3px solid var(--theme,#E8A400);outline-offset:2px}
+.et button[disabled]{opacity:.45;cursor:default}
+.et .et-go{background:var(--theme-wash,#FDF3D8);border-color:var(--theme-ink,#2B2D31)}
+.et-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.et-n{font-weight:700;font-size:.92rem}
+.et-t{margin:0;padding:10px 14px;border-left:5px solid var(--theme,#E8A400);border-radius:6px;background:var(--theme-wash,#FDF3D8);color:var(--ink,#2B2D31);font-size:1rem;line-height:1.5;min-height:4.5em}
+.et-in [data-e]{transition:opacity .5s}
+.et-in .et-off{opacity:0!important}
+.et-in .et-dim{opacity:.28!important}
+body.cf-calme .et-in [data-e]{transition:none}
+@media(prefers-reduced-motion:reduce){.et-in [data-e]{transition:none}}
+@media print{.et{display:none}}
+.et-seul{display:none}
+.et-in .et-seul{display:inline}
+body.et-lit .cfbtn,body.et-lit .calcbtn,body.et-lit .sgbtn,body.et-lit .fab{visibility:hidden}

@@ -1,0 +1,23 @@
+/* Séquence 1 · « Le soleil dans la maison » (maison 3D). Utilise les jetons de charte.css ; tout est préfixé « ms- ». */
+.ms-st{position:relative;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:#cfe3ee;margin:10px 0}
+.ms-st canvas{display:block;width:100%;height:clamp(340px,60vh,560px);touch-action:none;cursor:grab}
+.ms-st canvas:active{cursor:grabbing}
+.ms-aide{position:absolute;left:8px;top:8px;background:#FFFDF8;color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:3px 9px;font-size:.88rem;pointer-events:none}
+.ms-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.88rem;margin:4px 0 8px;color:var(--ink2)}
+.ms-leg i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.ms-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 24px}
+.ms-grille label{display:grid;gap:4px;font-size:.95rem;font-weight:500}
+.ms-grille label>span{display:flex;justify-content:space-between;gap:8px}
+.ms-grille output{font-weight:700;color:var(--theme-ink)}
+.ms-grille input[type=range]{width:100%;min-height:36px;accent-color:var(--theme-ink)}
+.ms-btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.ms-btns button{font:inherit;font-size:.95rem;font-weight:600;min-height:44px;padding:6px 13px;border:2px solid var(--ink);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.ms-btns button[aria-pressed=true]{background:var(--theme);border-color:var(--theme-ink);color:#1b1208}
+.ms-btns button:focus-visible,.ms-grille input:focus-visible{outline:3px solid var(--theme-ink);outline-offset:2px}
+.ms-res{background:var(--theme-wash);border-left:5px solid var(--theme);border-radius:4px 10px 10px 4px;padding:8px 14px;margin-top:8px}
+.ms-res p{margin:4px 0}
+.ms-res b{color:var(--theme-ink)}
+.ms-obs{margin:10px 0 4px 1.2em;padding:0}
+.ms-obs li{margin:4px 0}
+.ms-etiq{display:inline-block;background:#A5301F;color:#fff;font-size:.78rem;padding:1px 8px;border-radius:4px;margin-left:8px;vertical-align:middle;font-weight:600}
+.ms-pose[hidden],#ms-zone[hidden]{display:none}

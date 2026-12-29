@@ -1,0 +1,90 @@
+/* Séquence 4 · machines en 3D (VMC, pompe à chaleur). Utilise les jetons de charte.css ; tout est préfixé « m3d ». */
+.m3d{position:relative;margin:22px 0;border:2px solid var(--ink);border-radius:6px;background:var(--panel);box-shadow:4px 4px 0 var(--theme);padding:14px 16px 16px;display:grid;gap:10px}
+.m3d>*{min-width:0}
+.m3d>.hd{font-size:1.05rem;font-weight:700}
+.m3d-top{display:flex;flex-wrap:wrap;gap:8px 14px}
+.m3d-seg{display:flex;flex-wrap:wrap;gap:6px}
+.m3d-seg button,.m3d-nav button{font:inherit;font-size:.95rem;font-weight:600;line-height:1.25;min-height:44px;padding:6px 13px;border:2px solid var(--ink);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.m3d button[aria-pressed=true]{background:var(--theme);border-color:var(--theme-ink);color:#1b1208}
+.m3d button:hover{box-shadow:0 2px 0 var(--ink)}
+.m3d button:focus-visible{outline:3px solid var(--theme-ink);outline-offset:2px}
+.m3d-st{position:relative;height:clamp(340px,56vh,540px);border:2px solid var(--line);border-radius:6px;overflow:hidden;background:#FBF7EC}
+.m3d-st canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.m3d-st canvas:active{cursor:grabbing}
+.m3d-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0}
+.m3d-ok .m3d-poster{display:none}
+.m3d-lab{position:absolute;inset:0;pointer-events:none;z-index:2}
+.m3d-l{position:absolute;left:0;top:0;white-space:nowrap;background:#FFFDF8;border:1.5px solid var(--ink);border-radius:6px;padding:3px 8px;font-size:.84rem;line-height:1.25;color:var(--ink);text-align:center}
+.m3d-l b{display:block;font-size:.92rem}
+.m3d-l b.o{font-size:.92rem;color:var(--ct-ink)}
+.m3d-l b.r{color:#A3241A;font-size:.92rem}
+.m3d-l[hidden]{display:none}
+.m3d-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.m3d-top[hidden]{display:none}
+.m3d-msg{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8px 12px;background:#FFFDF8;border-top:2px solid var(--ink);font-size:.95rem}
+.m3d-tools{display:flex;gap:6px;justify-content:flex-end;margin-top:-2px}
+.m3d-tools[hidden]{display:none}
+.m3d-tools button{width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:#FFFDF8;color:var(--ink);font-size:1.1rem;font-weight:700;line-height:1;cursor:pointer;padding:0}
+.m3d-nav{display:flex;flex-wrap:wrap;gap:6px}
+.m3d-nav button{font-size:.9rem;border-color:var(--line);border-width:2px}
+.m3d-nav button.m3d-x{border-color:var(--ct-ink);border-style:dashed;margin-left:auto}
+.m3d-cap{background:var(--theme-wash);border-left:5px solid var(--theme);border-radius:4px 10px 10px 4px;padding:10px 14px;min-height:8.6em}
+.m3d-cap .m3d-t{display:block;font-size:1.08rem;color:var(--theme-ink)}
+.m3d-cap p{margin:4px 0 8px;line-height:1.55}
+.m3d .m3d-ctl{margin:2px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px}
+.m3d-ctl label{display:grid;gap:4px;font-size:.95rem;font-weight:500;align-content:start}
+.m3d-ctl label>span{display:flex;justify-content:space-between;gap:8px}
+.m3d-ctl output{font-weight:700;color:var(--theme-ink)}
+.m3d-ctl input[type=range]{width:100%;min-height:32px;accent-color:var(--theme-ink)}
+.m3d-em{font-size:.95rem;font-weight:500;display:grid;gap:6px}
+.m3d-h{margin:4px 0 6px;font-weight:700}
+.m3d-b{display:grid;grid-template-columns:6.4em 1fr 4.6em;gap:10px;align-items:center;margin:4px 0;opacity:.8}
+.m3d-b.on{opacity:1;font-weight:700}
+.m3d-b i{display:block;height:20px;border:2px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden}
+.m3d-b u{display:block;height:100%;background:#E4812F}
+.m3d-b b{text-align:right}
+.m3d-e{display:flex;height:30px;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.m3d .el{background:#FFD84D}.m3d .ar{background:#8CC4E8}
+.m3d-e u+u{border-left:2px solid var(--ink)}
+.m3d-k{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0}
+.m3d-k i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px;margin-right:7px;vertical-align:-2px}
+.m3d-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.m3d-f .q{font-family:'Times New Roman',Times,serif;font-size:1.18rem}
+/* panneau à côté de la 3D : piston ou diagramme d'enthalpie */
+.m3d-duo{display:grid;gap:10px}
+.m3d-duo>*{min-width:0}
+.m3d-side[hidden],.m3d-crs[hidden]{display:none}
+.m3d-side{border:2px solid var(--line);border-radius:6px;background:#FFFDF8;padding:8px 10px}
+.m3d-side svg{display:block;width:100%;height:auto;max-height:470px}
+.m3d-side .m3d-h{margin:0 0 4px}.m3d-side .note{margin:4px 0 0}
+.m3d-tag{display:inline-block;font-size:.8rem;font-weight:700;border:1.5px solid var(--ct-ink);color:var(--ct-ink);border-radius:999px;padding:1px 9px;margin-left:6px}
+.m3d-crs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:end}
+.m3d-crs label{display:grid;gap:2px;font-weight:700}
+.m3d-crs input{width:100%;min-height:44px;accent-color:var(--ct-ink)}
+.m3d-v{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.m3d-v span{border:2px solid var(--ink);border-radius:8px;background:#fff;padding:4px 10px;font-size:.9rem}
+.m3d-v b{display:block;font-size:1.1rem;white-space:nowrap}
+@media(min-width:900px){.m3d-2 .m3d-duo{grid-template-columns:1.1fr 1fr}}
+@media(max-width:640px){.m3d-2 .m3d-duo .m3d-st{height:236px}.m3d-side{padding:6px 4px}.m3d-v{grid-template-columns:1fr 1fr;gap:5px}.m3d-v b{font-size:1rem}.m3d-crs{gap:4px 10px}}
+@media(max-width:640px){
+ .m3d{padding:10px 8px 12px;margin-left:-6px;margin-right:-6px}
+ .m3d-st{height:320px}
+ .m3d-tools{justify-content:center}
+ .m3d-seg{width:100%}.m3d-seg button{flex:1 1 auto}
+ .m3d-l{font-size:.75rem;padding:2px 5px}.m3d-l b,.m3d-l b.o{font-size:.8rem}
+ .m3d-nav button.m3d-x{margin-left:0}
+ .m3d-cap{min-height:10em}
+ .m3d-b{grid-template-columns:5.6em 1fr 3.8em;gap:7px;font-size:.92rem}
+}
+@media print{.m3d-tools,.m3d-nav,.m3d-ctl{display:none}}
+/* diagramme de l'air humide : schéma agrandi, humidité relative en résultat */
+/* !important : compact.css impose deux colonnes à tous les calculateurs */
+html body #airw .dcg{grid-template-columns:minmax(0,1fr)!important}
+html body #airw .dcg .ctl{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))!important}
+html body #airw .dcg-fig svg#ai-svg{max-width:100%!important;max-height:none;min-width:0}
+#airw .ai-res{display:grid;gap:6px;font-size:.95rem;font-weight:500;align-content:start}
+#airw .ai-res>span{display:flex;justify-content:space-between;gap:8px}
+#airw .ai-res output{font-weight:700;color:#B24A12}
+#airw .ai-res i{display:block;height:20px;border:2px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden}
+#airw .ai-res u{display:block;height:100%;background:#E8804A}
+#airw .ai-chip small{white-space:nowrap}
