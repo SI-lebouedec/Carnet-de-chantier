@@ -551,7 +551,7 @@ if(location.hash){/* aller à l'ancre, puis recaler après la mise en page (figu
 
 /* connexion élève + bouton « Signaler un problème » (modules séparés) */
 (function(){['contra','a11y','confort','compact','calc'].forEach(function(n){var q=document.createElement('script');q.src='assets/'+n+'.js';document.body.appendChild(q)})})();
-(function(){var a=document.createElement('script');a.src='assets/session.js';a.onload=function(){var b=document.createElement('script');b.src='assets/signal.js';document.body.appendChild(b)};document.body.appendChild(a)})();
+(function(){var a=document.createElement('script');a.src='assets/session.js';a.onload=function(){var b=document.createElement('script');b.src='assets/signal.js';document.body.appendChild(b);var c=document.createElement('script');c.src='assets/histo.js';document.body.appendChild(c)};document.body.appendChild(a)})();
 
 /* ---------- recherche dans le glossaire ---------- */
 (function(){
@@ -640,6 +640,8 @@ window.Biath=function(n,o){
  const T=()=>[...el.querySelectorAll('.tg')];
  const lab=()=>{const t=T();el.setAttribute('aria-label',(o.label?o.label+' : ':'')+t.filter(x=>x.classList.contains('hit')).length+' juste(s), '+t.filter(x=>x.classList.contains('miss')).length+' fausse(s) sur '+n)};
  /* série terminée (toutes les cibles ont leur premier verdict) : résultat envoyé au suivi du professeur (version en ligne, élève connecté) */
+ /* clé de la série dans le Sheet (même calcul que track.js), pour l'historique (histo.js) */
+ el._cle=()=>{const f=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')||'index';return String(o.cle||(f+'|'+(o.name||ACserie(el,o.label)))).slice(0,140)};
  let sent=false;
  const report=()=>{if(sent)return;const t=T();if(t.some(x=>!x.classList.contains('hit')&&!x.classList.contains('miss')))return;sent=true;
   if(!window.ACresult)return;const ok=t.filter(x=>x.classList.contains('hit')).length;

@@ -21,7 +21,7 @@
   });
  }
  function badAccount(r){return r&&(r.error==='wrong password'||r.error==='invalid session'||r.error==='wrong credentials'||r.error==='student not found'||r.error==='code not found'||r.error==='no password configured for this student')}
- function dropSession(){try{localStorage.removeItem(KEY);localStorage.removeItem(VK);localStorage.removeItem(KK)}catch(e){}}
+ function dropSession(){try{localStorage.removeItem(KEY);localStorage.removeItem(VK);localStorage.removeItem(KK);localStorage.removeItem('ac-histo')}catch(e){}}
 
  var pl=document.getElementById('acpayload');
  if(pl){ /* ---------- mode coque : déchiffrement ---------- */

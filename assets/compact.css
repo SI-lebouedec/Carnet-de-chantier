@@ -12,13 +12,13 @@ body.lt-montante .lettrine::first-letter{font-size:2.7em}
 .fmbox{padding:28px 16px 14px;margin:22px 0 14px}
 .fmbox .tab{font-size:.78rem;padding:2px 10px}
 figure.fig{margin:12px 0;padding:10px}
-figure.fig svg{max-height:min(58vh,480px)}
+figure.fig svg{max-height:min(76vh,640px)}
 .calc{margin:14px 0;padding:10px 14px 12px}
 .calc .ctl{gap:8px 18px;margin:8px 0}
 .calc .ctl label{gap:2px}
 .calc .out{padding:6px 12px}
 .calc .note,.note{margin:6px 0 0}
-.dcg-fig svg{max-height:min(54vh,430px)}
+.dcg-fig svg{max-height:min(72vh,600px)}
 .steps{gap:7px}
 
 /* Pastilles : plus petites */
@@ -31,14 +31,14 @@ figure.fig svg{max-height:min(58vh,480px)}
 
 /* Figures posées à côté du texte (placées par compact.js) */
 .fl{display:flow-root}
-figure.fig.figf{float:right;width:var(--fw,460px);max-width:48%;margin:4px 0 10px 22px}
+figure.fig.figf{float:right;width:var(--fw,460px);max-width:55%;margin:4px 0 10px 22px}
 figure.fig.figf svg{width:100%;height:auto;max-height:none}
 @media(max-width:820px){figure.fig.figf{float:none;max-width:100%;width:auto;margin:12px auto}}
 
 /* Calculateurs : la figure à gauche, les curseurs à droite quand il y a la place */
 .calc{container:calc/inline-size}
 @container calc (min-width:840px){
- .calc .dcg:not(:has(>:nth-child(3))){grid-template-columns:minmax(0,var(--dw,600px)) minmax(240px,1fr)!important;gap:8px 22px!important;align-items:start}
+ .calc .dcg:not(:has(>:nth-child(3))){grid-template-columns:minmax(0,var(--dw,600px)) minmax(260px,1fr)!important;gap:8px 22px!important;align-items:start}
  .calc .dcg:not(:has(>:nth-child(3))) .dcg-fig svg{max-width:100%!important;margin:0!important}
  .calc .dcg:not(:has(>:nth-child(3))) .ctl{grid-template-columns:1fr!important}
 }
@@ -108,3 +108,12 @@ input.ans{padding:3px 8px;line-height:1.3}
 /* Formules en mode « compacte » : la lettre (Cf, Sdép, V) s'affiche en clair, pas dans une pastille de 12 px qui la faisait déborder */
 .fmbox .chip i{width:auto;height:auto;border-radius:0;background:none;display:inline;margin-right:2px}
 .entry h2{font-size:1.9rem;margin:0 0 4px}
+
+/* 29/12/2026 : schémas plus grands sur ordinateur (textes à 12 px au moins), schéma qui reste visible sur téléphone */
+@media(min-width:701px){
+ .main figure.fig.figp{width:min(100%,460px)}
+}
+@media(max-width:700px){
+ .calc .dcg-fig.colle{position:sticky;top:var(--ct,105px);z-index:5;background:var(--panel);box-shadow:0 8px 8px -8px rgba(43,45,49,.35)}
+ .calc .dcg-fig.colle:has(svg.et-in){position:static;box-shadow:none}
+}

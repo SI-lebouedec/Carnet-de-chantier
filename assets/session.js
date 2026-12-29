@@ -55,7 +55,7 @@
    +field('acNom','Ton nom de famille','text','autocomplete="family-name" spellcheck="false"')
    +field('acPw','Ton code personnel','password','autocomplete="current-password"')
    +'<p class="acsm">Sur un ordinateur du lycée, pense à te déconnecter en partant (bouton « Se déconnecter » en haut de la page).</p>'
-   +'<details class="acsm"><summary>Ce que le site enregistre</summary><p>Ta classe et ton nom, les pages que tu ouvres (date, temps actif, défilement, parties lues, type d\'appareil), tes résultats aux QCM et séries de questions, et tes signalements. Seul ton professeur les voit, pendant l\'année scolaire. Ton code n\'est jamais gardé dans le navigateur. Détails dans « Tes données sur ce site », après connexion.</p></details>'
+   +'<details class="acsm"><summary>Ce que le site enregistre</summary><p>Ta classe et ton nom, les pages que tu ouvres (date, temps actif, défilement, parties lues, type d\'appareil), tes résultats aux QCM et séries de questions, et tes signalements. Seuls ton professeur et toi voyez tes résultats, pendant l\'année scolaire. Ton code n\'est jamais gardé dans le navigateur. Détails dans « Tes données sur ce site », après connexion.</p></details>'
    +'<div class="acrow"><button class="btn pri" type="button" id="acGo">Se connecter</button></div>';
   var ic=b.querySelector('#acCode'),inn=b.querySelector('#acNom'),ip=b.querySelector('#acPw');
   try{var last=localStorage.getItem('ac-derniere-classe');if(last){ic.value=last}}catch(e){}
@@ -118,7 +118,7 @@
   stepCode(b,note);
  }
  function requireLogin(done){if(load()){if(done)done(load());return}locked=true;login(function(u){locked=false;if(done)done(u)})}
- function logout(){clear();try{localStorage.removeItem('ac-carnet-verif');localStorage.removeItem(KK)}catch(e){}if(window.__acGate){location.reload();return}render();listeners.forEach(function(f){f(null)})}
+ function logout(){clear();try{localStorage.removeItem('ac-carnet-verif');localStorage.removeItem('ac-histo');localStorage.removeItem(KK)}catch(e){}if(window.__acGate){location.reload();return}render();listeners.forEach(function(f){f(null)})}
 
  function render(){
   var host=document.querySelector('.top .in');if(!host)return;

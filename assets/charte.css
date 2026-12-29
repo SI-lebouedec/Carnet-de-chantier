@@ -1307,6 +1307,7 @@ html.nl-lock,html.nl-lock body{overflow:hidden;overscroll-behavior:none}
 /* Mise en page propre au téléphone (25/12/2026) : charte.js pose la classe « tel » et le cadrage data-tel ;
    --tt déplace un élément du schéma, « tel-g » agrandit une pastille sur place. */
 svg.tel [style*="--tt"]{transform:var(--tt)}
+svg:not(.tel) .tel-oui,svg.tel .tel-non{display:none}
 #vm-svg.tel g[style*="--tt"] text{font-size:11.6px!important}#vm-svg.tel g[style*="--tt"] text[font-weight]{font-size:13.2px!important}
 svg.tel .tel-g{scale:1.35;transform-box:fill-box;transform-origin:center}
 /* Textes des schémas à curseurs sur téléphone : tailles vérifiées sans chevauchement, curseurs au minimum et au maximum (24/12/2026). */
@@ -1422,3 +1423,13 @@ body.bl-etiq .blk>.lb{position:relative;top:auto;left:auto;display:table;max-wid
 .biath .tg.miss.fix{box-shadow:0 0 0 3px var(--ok)}
 .biath-bac{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:5;background:var(--paper);padding:6px 10px;border:2px solid var(--line);border-radius:12px}
 .biath-bac .tg{cursor:pointer}
+
+/* Téléphone : bandeau du haut sur deux lignes au lieu de trois, bouton de signalement réduit à son drapeau, pour laisser la place au cours (29/12/2026) */
+@media(max-width:640px){
+ body .top .logo b{font-size:.95rem;line-height:1.15;display:block;min-width:4.6em}
+ body .top .logo{gap:7px}
+ body .top .in{padding-block:7px;gap:5px}
+ body .top .btn{white-space:nowrap;padding-inline:9px}
+ body .sgbtn{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;gap:0;font-size:0}
+ body .sgbtn span{font-size:1.15rem}
+}

@@ -35,7 +35,9 @@
   var body=JSON.stringify({fiche:'Quiz – Résultats',jeton:u.jeton,page:page,fichier:file,activite:String(r.activite||'Série').slice(0,40),serie:String(r.serie||'Série').slice(0,120),
    cle:String(r.cle||(file+'|'+(r.serie||''))).slice(0,140),score:Math.max(0,Math.min(tot,+r.score||0)),total:tot,cibles:String(r.cibles||'').slice(0,200),
    ratees:(r.ratees||[]).map(function(x){return String(x).replace(/\s*\|\s*/g,' / ')}).join(' | ').slice(0,1800),essai:+r.essai||'',appareil:dev,visitId:vid});
-  try{fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:true,body:body}).catch(function(){})}catch(e){try{navigator.sendBeacon(EP,body)}catch(e2){}}
+  /* prévient l'historique de l'élève (histo.js) : enregistré ou non */
+  function dire(ok,err){try{var o=JSON.parse(body);delete o.jeton;o.ok=ok;o.error=err||'';document.dispatchEvent(new CustomEvent('ac-resultat',{detail:o}))}catch(e){}}
+  try{fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:true,body:body}).then(function(r){return r.json()}).then(function(j){dire(!!(j&&j.ok),j&&j.error)}).catch(function(){dire(false,'reseau')})}catch(e){try{navigator.sendBeacon(EP,body)}catch(e2){}}
  };
  setInterval(function(){
   var h=document.documentElement,sc=Math.round(((window.pageYOffset||h.scrollTop)+innerHeight)/Math.max(h.scrollHeight,1)*100);if(sc>maxScroll)maxScroll=Math.min(sc,100);
